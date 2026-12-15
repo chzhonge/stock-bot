@@ -1,0 +1,7 @@
+# 排程總開關。設為 false 會暫停所有自動日報，手動執行不受影響。
+enabled = true
+
+[reports]
+institutional_flows = true  # 三大法人
+foreign_rankings = true     # 外資排行
+margin_balances = true      # 融資融券

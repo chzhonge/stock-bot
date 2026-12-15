@@ -41,6 +41,8 @@ COPY --from=builder /app/.venv /app/.venv
 COPY --from=supercronic /supercronic /usr/local/bin/supercronic
 COPY scripts/ ./scripts/
 COPY deploy/cron/crontab ./crontab
+COPY deploy/cron/settings.toml ./deploy/cron/settings.toml
 
 USER bot
+RUN python -m scripts.scheduled_report --check
 CMD ["stock-chart-bot", "--config", "/app/config.toml"]

@@ -8,5 +8,6 @@
 !deploy/
 !deploy/cron/
 !deploy/cron/crontab
+!deploy/cron/settings.toml
 **/__pycache__/
 **/*.pyc

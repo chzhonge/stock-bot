@@ -61,6 +61,12 @@ sudo docker compose logs --tail 50 wud
 | 查看日誌 | 在對應的部署目錄執行 `sudo docker compose logs --tail 50 stock-bot` 或 `sudo docker compose logs --tail 50 wud`。 |
 | 手動跑市場快報 | 在 Docker 主機的 bot 目錄執行 `sudo docker compose run --rm stock-bot python -m scripts.tw_market_report --config /app/config.toml`。 |
 
+### 開關自動日報
+
+修改 Git 裡的 [settings.toml](../deploy/cron/settings.toml)。將最上方的 `enabled` 改成 `false` 可暫停全部日報。只想暫停某一份時，保留 `enabled = true`，把 `[reports]` 下對應的開關改成 `false`。這份檔案隨映像公開，僅放開關，憑證留在 NAS 的 `config.toml`。
+
+提交、推送並[發布正式版](releasing.md)後，等 WUD 更新 `stock-bot-cron` 即生效。停用時排程會記錄跳過，不查詢也不發送。重新開啟後從下一次排程開始，不補發。下方手動指令仍會照常執行。可用 `python -m scripts.scheduled_report --check` 檢查設定，建置映像時也會自動檢查，設定錯誤會中止建置。
+
 ### 三大法人日報排程
 
 `stock-bot-cron` 服務使用與 Bot 相同的映像，每週一至週五台灣時間 15:31 查詢證交所 BFI82U。有資料時，透過 `config.toml` 的 `[report.discord].webhook_url` 發送至 Discord。部署時需使用含此排程的新映像及新版 Compose。用 `sudo docker compose logs --tail 50 stock-bot-cron` 查看結果。
