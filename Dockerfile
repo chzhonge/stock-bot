@@ -45,4 +45,6 @@ COPY deploy/cron/settings.toml ./deploy/cron/settings.toml
 
 USER bot
 RUN python -m scripts.scheduled_report --check
+ARG STOCK_BOT_VERSION=dev
+ENV STOCK_BOT_VERSION=${STOCK_BOT_VERSION}
 CMD ["stock-chart-bot", "--config", "/app/config.toml"]

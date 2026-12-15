@@ -33,12 +33,15 @@ jobs:
       - name: Build image
         run: |
           docker build --platform linux/amd64 \
+            --build-arg "STOCK_BOT_VERSION=${GITHUB_REF_NAME}" \
             --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --tag "${IMAGE}:${GITHUB_REF_NAME}" .
 
       - name: Check container entry points
         run: |
+          docker run --rm --network none "${IMAGE}:${GITHUB_REF_NAME}" \
+            sh -ec 'test "$STOCK_BOT_VERSION" = "$1"' sh "$GITHUB_REF_NAME"
           docker run --rm --network none "${IMAGE}:${GITHUB_REF_NAME}" stock-chart-bot --help
           docker run --rm --network none "${IMAGE}:${GITHUB_REF_NAME}" python -m scripts.tw_market_report --help
           docker run --rm --network none "${IMAGE}:${GITHUB_REF_NAME}" python -m scripts.tw_institutional_flows --help

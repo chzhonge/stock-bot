@@ -2,6 +2,7 @@ import asyncio
 import datetime
 import io
 import logging
+import os
 import re
 from contextlib import nullcontext
 from functools import partial
@@ -41,6 +42,11 @@ RETURN_CHOICES = [
 ]
 
 
+def version_message():
+    version = os.getenv("STOCK_BOT_VERSION", "").strip() or "dev"
+    return f"**Stock Bot**\n目前版本：`{version}`"
+
+
 def help_embed():
     return discord.Embed(
         title="股票機器人｜查詢說明",
@@ -70,7 +76,9 @@ def help_embed():
             "`14d`（14 天）、`6mo`（6 個月）、`2y`（2 年）、"
             "`ytd`（今年以來）、`max`（最長可用區間）\n\n"
             "**圖表手冊**\n"
-            "`/stock-bot chart-help` 或 `@機器人 chart-help`，查看圖表範例與讀法。"
+            "`/stock-bot chart-help` 或 `@機器人 chart-help`，查看圖表範例與讀法。\n\n"
+            "**目前版本**\n"
+            "`/stock-bot version` 或 `@機器人 version`，查看正在執行的 Bot 版本。"
         ),
     )
 
@@ -83,6 +91,10 @@ class StockCommands(app_commands.Group):
     @app_commands.command(description="查看股票機器人的查詢說明")
     async def help(self, interaction: discord.Interaction):
         await interaction.response.send_message(embed=help_embed(), ephemeral=True)
+
+    @app_commands.command(description="查看正在執行的 Bot 版本")
+    async def version(self, interaction: discord.Interaction):
+        await interaction.response.send_message(version_message(), ephemeral=True)
 
     @app_commands.command(name="chart-help", description="查看四種圖表的範例與讀法")
     async def chart_help(self, interaction: discord.Interaction):
@@ -213,6 +225,10 @@ class StockChartBot(discord.Client):
         reply = partial(message.reply, mention_author=False)
         if user_input.casefold() == "help":
             await reply(embed=help_embed())
+            return
+
+        if user_input.casefold() == "version":
+            await reply(version_message())
             return
 
         if user_input.casefold() == "chart-help":

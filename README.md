@@ -9,6 +9,7 @@
 | 斜線指令 | 提及機器人 | 回覆 |
 | --- | --- | --- |
 | `/stock-bot help` | `@機器人 help` | 查詢說明。斜線指令僅自己可見，提及機器人則在頻道公開回覆 |
+| `/stock-bot version` | `@機器人 version` | 查看目前執行中的 Bot 版本。正式映像顯示 Release 標籤，本機預設顯示 `dev`。斜線指令僅自己可見，提及機器人則公開回覆 |
 | `/stock-bot chart-help` | `@機器人 chart-help` | 圖表手冊。選擇圖表類型，查看示範圖、讀法與查詢範例 |
 | `/stock-bot quote 代碼:2330` | `@機器人 2330` | 台積電最新交易日的盤中圖 |
 | `/stock-bot quote 代碼:AAPL 區間:2y` | `@機器人 AAPL 2y` | Apple 最近兩年的調整後收盤價走勢 |
